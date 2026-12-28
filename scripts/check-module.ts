@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Insurance Claims Management";
 const MODULE_SLUG = "insurance-claims-management";
-const KEY_ENTITIES: string[] = ["Adjuster","Claim","Claim Party","Contact","Policy","Claim Payment","Reserve","Approval Request","Authority Limit","Letter Template","Claim Letter","Damaged Item","Exposure","Policy Coverage","Injury","Recovery","Subrogation Case","Lawsuit","Vendor","Coverage Decision","Payment Payee","Vendor Assignment","Catastrophe Event","Prior Claim Search","Vendor Invoice","Assignment Rule","Claims Team"];
+const KEY_ENTITIES: string[] = ["Claim Parties","Claims","Contacts","Policies","Claim Payments","Reserves","Reserve Changes","Policy Coverages","Exposures","Damaged Property","Claim Assignments","Adjusters","Claim Letters","Letter Templates","Vendor Assignments","Vendors","Recoveries","Subrogation Cases","Authority Limits","Injuries","Body Parts","Lawsuits","Court Dates","Coverage Decisions","Approval Requests","Inspections","Settlement Offers","Damage Estimates","Claim Deadlines","State Deadline Rules","States"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

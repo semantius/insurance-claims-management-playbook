@@ -1,8 +1,8 @@
 # Insurance Claims Management Playbook
 
 Free Insurance Claims Management playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: Adjuster, Claim, Claim
-Party, Contact, and more.
+Bot or Claude Code and your agent builds it for you: Claim Parties, Claims,
+Contacts, Policies, and more.
 
 Take every claim from first notice of loss through settlement, payment, and
 recovery in one place. Your agent builds it as a module on
@@ -14,19 +14,19 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Insurance Claims Management module. The common setup includes
-Claim assignment, Claim registration and tracking, Claim payments, Claim
-reserves, Authority limits and approvals, Letter templates, Claim letters,
-Damaged property and vehicles, Claims split by coverage and claimant, Injury
-tracking, Subrogation, Lawsuits.
+Claims, Claim payments, Claim reserves, Coverage verification, Exposures,
+Damaged property, Claim assignments, Claim letters, Vendor assignments,
+Subrogation, Authority limits.
 
-Common setup entities: Adjuster, Claim, Claim Party, Contact, Policy, Claim
-Payment, Reserve, Approval Request, Authority Limit, Letter Template, Claim
-Letter, Damaged Item, Exposure, Policy Coverage, Injury, Recovery,
-Subrogation Case, Lawsuit, Vendor.
+Common setup entities: Claim Parties, Claims, Contacts, Policies, Claim
+Payments, Reserves, Reserve Changes, Policy Coverages, Exposures, Damaged
+Property, Claim Assignments, Adjusters, Claim Letters, Letter Templates,
+Vendor Assignments, Vendors, Recoveries, Subrogation Cases, Authority
+Limits.
 
-Also available in the questionnaire: Coverage decisions, Payments to several
-payees, Vendor assignments, Catastrophe events, Prior claim checks, Vendor
-invoices, Assignment rules.
+Also available in the questionnaire: Injuries, Lawsuits, Coverage decisions,
+Reserve and payment approvals, Inspections, Settlement offers, Damage
+estimates, State deadlines.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

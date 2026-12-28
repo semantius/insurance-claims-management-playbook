@@ -4,12 +4,12 @@ description: >-
   Build a free Insurance Claims Management module on Semantius. Use for
   requests to build an Insurance Claims Management, insurance claims, claims
   processing, claims adjuster or first notice of loss system, in any wording.
-  Typical entities: Adjuster, Claim, Claim Party, Contact, Policy, Claim
-  Payment, Reserve, Approval Request, Authority Limit, Letter Template, Claim
-  Letter, Damaged Item, Exposure, Policy Coverage, Injury, Recovery,
-  Subrogation Case, Lawsuit, Vendor. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  Typical entities: Claim Parties, Claims, Contacts, Policies, Claim Payments,
+  Reserves, Reserve Changes, Policy Coverages, Exposures, Damaged Property,
+  Claim Assignments, Adjusters, Claim Letters, Letter Templates, Vendor
+  Assignments, Vendors, Recoveries, Subrogation Cases, Authority Limits.
+  Agent-first system of record: entities, relationships, roles, permissions,
+  rules and business logic, from a data model driven by metadata.
 ---
 
 # Insurance Claims Management Playbook
@@ -29,39 +29,44 @@ against the user's instance.
 
 **Core:**
 
-- Claim assignment. Entities: Adjuster.
-- Claim registration and tracking. Entities: Claim, Claim Party, Contact,
-  Policy. Enums: Cause of Loss, Line of Business, Party Role.
-- Claim payments. Entities: Claim Payment, Contact. Enums: Cost Category.
-- Claim reserves. Entities: Reserve. Enums: Cost Category.
+- Claims. Entities: Claim Parties, Claims, Contacts, Policies. Enums: Cause
+  of Loss, Closing Reason, Line of Business, Party Role, Report Channel.
+- Claim payments. Entities: Claim Payments, Contacts. Enums: Cost Category,
+  Payment Method.
+- Claim reserves. Entities: Reserves, Reserve Changes. Enums: Cost Category.
+- Coverage verification. Entities: Policy Coverages, Policies. Enums:
+  Coverage Type.
 
 **Common:**
 
-- Authority limits and approvals. Entities: Approval Request, Authority
-  Limit, Adjuster, Claim Payment, Reserve. Enums: Line of Business.
-- Letter templates. Entities: Letter Template, Claim Letter.
-- Claim letters. Entities: Claim Letter, Contact.
-- Damaged property and vehicles. Entities: Damaged Item.
-- Claims split by coverage and claimant. Entities: Exposure, Claim Party,
-  Claim Payment, Policy Coverage, Reserve. Enums: Coverage Type.
-- Injury tracking. Entities: Injury, Claim Party. Enums: Injury Type.
-- Subrogation. Entities: Recovery, Subrogation Case, Contact.
-- Lawsuits. Entities: Lawsuit, Vendor.
+- Exposures. Entities: Exposures, Claim Parties, Policy Coverages. Enums:
+  Coverage Type.
+- Damaged property. Entities: Damaged Property. Enums: Property Type.
+- Claim assignments. Entities: Claim Assignments, Adjusters. Enums:
+  Assignment Role.
+- Claim letters. Entities: Claim Letters, Letter Templates, Contacts. Enums:
+  Letter Type.
+- Vendor assignments. Entities: Vendor Assignments, Vendors. Enums: Vendor
+  Service.
+- Subrogation. Entities: Recoveries, Subrogation Cases, Claim Payments,
+  Contacts. Enums: Recovery Type.
+- Authority limits. Entities: Authority Limits, Adjusters, Claim Payments,
+  Reserves. Enums: Cost Category, Line of Business.
 
 **Also available:**
 
-- Coverage decisions. Entities: Coverage Decision, Policy Coverage, Policy.
-  Enums: Coverage Type, Denial Reason.
-- Payments to several payees. Entities: Payment Payee, Claim Payment,
-  Contact.
-- Vendor assignments. Entities: Vendor, Vendor Assignment. Enums: Service
+- Injuries. Entities: Injuries, Body Parts, Claim Parties. Enums: Injury
   Type.
-- Catastrophe events. Entities: Catastrophe Event.
-- Prior claim checks. Entities: Prior Claim Search.
-- Vendor invoices. Entities: Vendor Invoice, Claim Payment, Vendor, Vendor
-  Assignment. Enums: Service Type.
-- Assignment rules. Entities: Assignment Rule, Claims Team, Adjuster. Enums:
-  Line of Business.
+- Lawsuits. Entities: Lawsuits, Contacts, Court Dates, Vendors.
+- Coverage decisions. Entities: Coverage Decisions, Policy Coverages. Enums:
+  Denial Reason.
+- Reserve and payment approvals. Entities: Approval Requests, Claim
+  Payments, Reserves.
+- Inspections. Entities: Inspections, Damaged Property, Vendors.
+- Settlement offers. Entities: Settlement Offers, Claim Parties.
+- Damage estimates. Entities: Damage Estimates, Damaged Property, Vendors.
+- State deadlines. Entities: Claim Deadlines, State Deadline Rules, States.
+  Enums: Line of Business.
 
 **On request:**
 
@@ -70,62 +75,68 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Automatic starting reserves. Entities: Default Reserve, Reserve.
-- Payments split over several amounts. Entities: Claim Payment, Payment
-  Line.
-- Loss reports before a claim is opened. Entities: First Notice of Loss.
-- Several adjusters on one claim. Entities: Adjuster, Claim Assignment.
-- Fraud referrals and investigations. Entities: Fraud Indicator, Fraud
-  Investigation, Fraud Referral.
-- Fault decisions. Entities: Claim Party, Liability Assessment.
-- Damage estimates. Entities: Damage Estimate, Damaged Item.
-- Standard handling plans. Entities: Handling Plan, Handling Plan Step.
-- Damage inspections. Entities: Damaged Item, Inspection.
-- Document requests. Entities: Contact, Document Request.
-- Settlement agreements. Entities: Claim Party, Settlement, Settlement
-  Offer.
-- Several claims from one accident. Entities: Occurrence.
-- State claim deadlines. Entities: Claim Deadline, Deadline Rule, State.
-- Aggregate limit tracking. Entities: Aggregate Limit, Claim Payment,
-  Policy.
-- Claims handling for clients. Entities: Client, Client Instruction.
-- Medicare reporting. Entities: Claim Party, Claim Payment, Injury,
-  Medicare Report.
-- Settlement negotiation. Entities: Claim Party, Settlement Offer.
-- Claim file reviews. Entities: Adjuster, Claim File Review, Review
-  Answer, Review Question.
-- Court dates. Entities: Court Date, Lawsuit.
-- Expected recoveries. Entities: Recovery, Recovery Reserve.
-- Lost work time and return to work. Entities: Claim Payment, Employment,
-  Injury, Work Status Period.
-- Recorded statements. Entities: Claim Party, Recorded Statement.
-- Recurring payments. Entities: Claim Payment, Payment Schedule.
-- Salvage. Entities: Damaged Item, Recovery, Salvage Item.
-- State injury reports. Entities: Body Part, Employment, Injury, State,
-  State Injury Report.
-- Client claim funds. Entities: Claim Fund, Claim Payment, Client, Fund
-  Transaction.
-- Payee sanctions checks. Entities: Claim Payment, Contact, Sanctions
-  Check.
-- Adjuster licenses. Entities: Adjuster, Adjuster License, State.
-- Complaints. Entities: Complaint, Contact.
-- Contents inventory. Entities: Contents Item.
-- Deductible billing. Entities: Deductible Bill.
-- Injury evaluations. Entities: Injury, Injury Evaluation.
-- Liens. Entities: Claim Payment, Contact, Lien.
-- Medical bill review. Entities: Claim Payment, Injury, Medical Bill,
-  Medical Bill Line, Vendor.
-- Medical treatment tracking. Entities: Injury, Medical Diagnosis, Medical
-  Treatment.
-- Total loss valuation. Entities: Damaged Item, Total Loss Valuation.
-- Claim disputes. Entities: Claim Dispute, Coverage Decision.
-- Defense budgets. Entities: Defense Budget, Lawsuit, Vendor, Vendor
-  Invoice.
-- Temporary living expenses. Entities: Living Expense.
-- Evidence tracking. Entities: Evidence Item.
-- Itemized vendor invoices. Entities: Vendor, Vendor Assignment, Vendor
-  Invoice, Vendor Invoice Line.
-- Trip losses. Entities: Trip Loss.
+- Fraud referrals. Entities: Fraud Referrals.
+- Catastrophes. Entities: Catastrophes.
+- Document requests. Entities: Contacts, Document Requests.
+- Vendor invoices. Entities: Claim Payments, Vendor Invoices, Vendors.
+- Claim file reviews. Entities: Adjusters, Claim File Reviews, Review
+  Answers, Review Questions.
+- Work plan templates. Entities: Work Plan Steps, Work Plan Templates.
+- Claim teams. Entities: Adjusters, Claim Teams.
+- Adjuster licenses. Entities: Adjuster Licenses, Adjusters, States.
+- Medicare reporting. Entities: Claim Parties, Claim Payments, Injuries,
+  Medicare Reports.
+- Recorded statements. Entities: Claim Parties, Contacts, Recorded
+  Statements.
+- Liability assessments. Entities: Claim Parties, Liability Assessments.
+- Claim evaluations. Entities: Claim Evaluations.
+- Communications. Entities: Communications, Contacts.
+- Salvage. Entities: Damaged Property, Recoveries, Salvage Items, Vendors.
+- Complaints. Entities: Complaints, Contacts.
+- Liens. Entities: Contacts, Liens.
+- Recurring payments. Entities: Claim Payments, Payment Schedules.
+- Assignment rules. Entities: Adjusters, Assignment Rules.
+- Total loss valuations. Entities: Damaged Property, Total Loss
+  Valuations.
+- Fraud investigations. Entities: Fraud Investigations, Fraud Referrals.
+- Payment lines. Entities: Claim Payments, Payment Lines.
+- Clients. Entities: Client Instructions, Clients.
+- Incidents. Entities: Incidents.
+- Medical bills. Entities: Injuries, Medical Bills.
+- Claim tags. Entities: Tags.
+- Sanctions checks. Entities: Claim Payments, Contacts, Sanctions Checks.
+- Standard starting reserves. Entities: Reserve Templates, Reserves.
+- Lost time. Entities: Injuries, Lost Time Periods.
+- Fraud indicators. Entities: Claim Fraud Indicators, Fraud Indicators.
+- Recovery reserves. Entities: Recovery Reserves.
+- Time tracking. Entities: Adjusters, Time Entries.
+- Deductible invoices. Entities: Deductible Invoices.
+- Medical treatments. Entities: Injuries, Medical Treatments.
+- Claim disputes. Entities: Claim Disputes.
+- Client billing. Entities: Client Invoices, Clients, Time Entries.
+- Litigation budgets. Entities: Lawsuits, Litigation Budgets, Vendor
+  Invoices, Vendors.
+- Medical diagnoses. Entities: Injuries, Medical Diagnoses.
+- Reinsurance notices. Entities: Contacts, Reinsurance Notices.
+- State injury reports. Entities: Injuries, State Injury Reports, States.
+- Additional living expenses. Entities: Living Expenses.
+- Contents inventory. Entities: Contents Items.
+- Loss funds. Entities: Claim Payments, Clients, Loss Fund Transactions,
+  Loss Funds.
+- Vendor quotes. Entities: Vendor Assignments, Vendor Quotes, Vendors.
+- Adjuster skills. Entities: Adjuster Skills, Adjusters.
+- Estimate line items. Entities: Damage Estimates, Estimate Lines.
+- Fee schedules. Entities: Clients, Fee Schedule Lines, Fee Schedules.
+- Injury evaluations. Entities: Claim Evaluations, Evaluated Damages,
+  Injuries.
+- Return-to-work plans. Entities: Injuries, Return-to-Work Plans.
+- Vendor invoice lines. Entities: Vendor Invoice Lines, Vendor Invoices,
+  Vendors.
+- Work restrictions. Entities: Injuries, Work Restrictions.
+- Trip disruptions. Entities: Trip Disruptions.
+- Holidays. Entities: Claim Deadlines, Holidays, State Deadline Rules,
+  States.
+- Settlements. Entities: Claim Parties, Settlements.
 
 **Related domains:**
 
@@ -134,26 +145,96 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Policy Administration (Contact, Policy, Policy Coverage, State)
-- Accounting and Payment Processing (Client, Contact, Policy, State,
-  Vendor)
-- Reinsurance Management (Policy, Policy Coverage)
-- Repair Estimating
-- Actuarial Reserving
-- Workplace Safety
-- Leave Management
-- Loss Control
+- Policy administration (Contacts, Policies, Policy Coverages, States)
+- Accounting (Contacts, Policies, States, Vendors)
+- Reinsurance management (Policies, Policy Coverages)
+- Special investigations
+- Medical bill review
+- Workplace safety
+- Leave management
+- Insurance program management
+- Actuarial reserving
 
-Similar products: BriteCore, Five Sigma, Guidewire ClaimCenter, Origami
-Risk, Snapsheet, Duck Creek Claims, Socotra.
+Similar products: BriteCore, Five Sigma, Origami Risk, Snapsheet, Guidewire
+ClaimCenter, VCA Software, FileHandler Enterprise, FileTrac Evolve.
 
 **Notes (modeling facts the build applies):**
 
-- Claim records the date it was acknowledged (state claim settlement laws).
-- Claim records the date suspected fraud was reported to the state (state
-  insurance fraud laws).
-- Claim Party records the Medicare status and Medicare number (federal
-  Medicare reporting law).
+- Claim Parties records whether an injured claimant has Medicare, the
+  Medicare number and the date it was reported (Medicare reporting law).
+- Claim Parties records the date and result of the child support check
+  (state child support laws).
+- Claims records the date suspected fraud was reported to the state fraud
+  bureau (state insurance fraud laws).
+- Claims records the date the first report of injury was sent to the state
+  (workers' compensation law).
+- Claim Payments records the date and result of the sanctions check on the
+  payee (federal sanctions rules).
+- Damaged Property records the date a total loss vehicle was reported to the
+  national title system (federal vehicle title law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Policy lookup (Claims, Policies, Policy Coverages): Fetch the policy and
+  its coverages from the policy system when a claim is opened.
+- Payment processing (Claim Payments): Send approved payments to a bank,
+  check printer or digital payment service and take back their status.
+- Accounting export (Claim Payments, Recoveries): Send payments,
+  recoveries and reserve changes to the accounting system.
+- Claim history search (Claim Parties, Claims): Send the claim and its
+  parties to an industry claims database and take back matching claims.
+- Online loss reporting (Claims): Take loss reports and photos that
+  policyholders send through a web page or app.
+- Text messages with claimants (Claims, Contacts): Exchange text messages
+  with claimants and keep them on the claim.
+- Estimating system import (Damage Estimates): Send assignments to
+  estimating software and take back the finished estimates.
+- Sanctions screening (Claim Payments, Contacts): Check payees against the
+  federal sanctions list before a payment goes out.
+- Email filing (Claims): Take incoming emails and their attachments into
+  the right claim.
+- Letters as documents (Claim Letters, Letter Templates): Fill a letter
+  template with claim data and produce a document to print or send.
+- Medicare data exchange (Medicare Reports): Send Medicare queries and
+  claim reports to the federal Medicare agency and take back the responses.
+- Electronic signatures (Document Requests, Settlement Offers): Send
+  releases and forms for electronic signature and take back the signed copy.
+- Tax form filing (Claim Payments, Contacts): Prepare Forms 1099 for
+  payees and file them with the IRS.
+- Document reading (Claims): Read incoming documents automatically and
+  fill in the facts on the claim.
+- Medical bill review exchange (Medical Bills): Send medical bills to a
+  bill review service and take back the allowed amounts.
+- State injury report filing (State Injury Reports): Send workers
+  compensation injury reports to state agencies electronically and bring the
+  acknowledgment back.
+- Data warehouse export (Claim Payments, Claims, Reserves): Send claim
+  data to a data warehouse on a schedule.
+- Vendor dispatch (Salvage Items, Vendor Assignments, Vendors): Send an
+  assignment to a vendor network, such as an appraisal service or a salvage
+  auction, and take back its status.
+- Salvage auction assignment (Damaged Property, Salvage Items): Send a
+  total loss vehicle to a salvage auction company and take back title and
+  sale status.
+- Claim status page (Claims, Document Requests): Let policyholders follow
+  their claim and add documents through a web page.
+- Fraud scoring (Claims, Fraud Referrals): Score each claim for fraud with
+  a model or an outside service.
+- Employee data import (Contacts, Lost Time Periods): Take employee and
+  wage facts from the HR or payroll system of the employer for injury
+  claims.
+- Field measurements and photos (Damaged Property): Take in measurements
+  and field records from a property measurement service.
+- Recovery time benchmarks (Injuries, Lost Time Periods): Take the
+  expected days off work for an injury from a disability guideline service.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -227,20 +308,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Automatic starting reserves, Payments split over several amounts, Loss
-   reports before a claim is opened, Several adjusters on one claim, Fraud
-   referrals and investigations and 37 more. Just ask if you want to see the
-   full list." This is information, not a question.
+   Fraud referrals, Catastrophes, Document requests, Vendor invoices, Claim
+   file reviews and 48 more. Just ask if you want to see the full list."
+   This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Authority limits and approvals,
-   Letter templates, Claim letters, Damaged property and vehicles, Claims
-   split by coverage and claimant, Injury tracking, Subrogation, Lawsuits),
-   and apply any feature choices already named in the request. Also
-   available features (Coverage decisions, Payments to several payees,
-   Vendor assignments, Catastrophe events, Prior claim checks, Vendor
-   invoices, Assignment rules) are included only when the request or
-   questionnaire chooses them.
+   core features and the common features (Exposures, Damaged property, Claim
+   assignments, Claim letters, Vendor assignments, Subrogation, Authority
+   limits), and apply any feature choices already named in the request. Also
+   available features (Injuries, Lawsuits, Coverage decisions, Reserve and
+   payment approvals, Inspections, Settlement offers, Damage estimates,
+   State deadlines) are included only when the request or questionnaire
+   chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -275,3 +354,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `insurance-claims-management-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
