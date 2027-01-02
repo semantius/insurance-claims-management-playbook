@@ -1,15 +1,15 @@
 ---
 name: insurance-claims-management-playbook
 description: >-
-  Build a free Insurance Claims Management module on Semantius. Use for
-  requests to build an Insurance Claims Management, insurance claims, claims
-  processing, claims adjuster or first notice of loss system, in any wording.
-  Typical entities: Claim Parties, Claims, Contacts, Policies, Claim Payments,
-  Reserves, Reserve Changes, Policy Coverages, Exposures, Damaged Property,
-  Claim Assignments, Adjusters, Claim Letters, Letter Templates, Vendor
-  Assignments, Vendors, Recoveries, Subrogation Cases, Authority Limits.
-  Agent-first system of record: entities, relationships, roles, permissions,
-  rules and business logic, from a data model driven by metadata.
+  Build a free Insurance Claims Management module on Semantius. Also use for
+  requests to build insurance claims, claims processing, claims adjuster or
+  first notice of loss systems, in any wording. Typical entities: Claim
+  Parties, Claims, Contacts, Policies, Claim Payments, Reserves, Reserve
+  Changes, Policy Coverages, Exposures, Damaged Property, Claim Assignments,
+  Adjusters, Claim Letters, Letter Templates, Vendor Assignments, Vendors,
+  Recoveries, Subrogation Cases, Authority Limits. Agent-first system of
+  record: entities, relationships, roles, permissions, rules and business
+  logic, from a data model driven by metadata.
 ---
 
 # Insurance Claims Management Playbook
@@ -29,44 +29,67 @@ against the user's instance.
 
 **Core:**
 
-- Claims. Entities: Claim Parties, Claims, Contacts, Policies. Enums: Cause
-  of Loss, Closing Reason, Line of Business, Party Role, Report Channel.
-- Claim payments. Entities: Claim Payments, Contacts. Enums: Cost Category,
+- Claims. Record each reported loss with its policy, date, cause and the
+  people involved, each in their role, and work it until it is closed.
+  Entities: Claim Parties, Claims, Contacts, Policies. Enums: Cause of Loss,
+  Closing Reason, Line of Business, Party Role, Report Channel.
+- Claim payments. Request, approve and record payments to claimants and
+  others on a claim. Entities: Claim Payments, Contacts. Enums: Cost Category,
   Payment Method.
-- Claim reserves. Entities: Reserves, Reserve Changes. Enums: Cost Category.
-- Coverage verification. Entities: Policy Coverages, Policies. Enums:
+- Claim reserves. Set aside the expected cost of a claim and record each
+  change with its reason. Entities: Reserves, Reserve Changes. Enums: Cost
+  Category.
+- Coverage verification. Check the loss against the coverages, limits and
+  deductibles of the policy. Entities: Policy Coverages, Policies. Enums:
   Coverage Type.
 
 **Common:**
 
-- Exposures. Entities: Exposures, Claim Parties, Policy Coverages. Enums:
-  Coverage Type.
-- Damaged property. Entities: Damaged Property. Enums: Property Type.
-- Claim assignments. Entities: Claim Assignments, Adjusters. Enums:
-  Assignment Role.
-- Claim letters. Entities: Claim Letters, Letter Templates, Contacts. Enums:
-  Letter Type.
-- Vendor assignments. Entities: Vendor Assignments, Vendors. Enums: Vendor
-  Service.
-- Subrogation. Entities: Recoveries, Subrogation Cases, Claim Payments,
-  Contacts. Enums: Recovery Type.
-- Authority limits. Entities: Authority Limits, Adjusters, Claim Payments,
-  Reserves. Enums: Cost Category, Line of Business.
+- Exposures. Split a claim into one part for each claimant and coverage,
+  each with its own status. Entities: Exposures, Claim Parties, Policy
+  Coverages. Enums: Coverage Type.
+- Damaged property. Record each damaged vehicle, building or other item of a
+  claim, with its details and the damage. Entities: Damaged Property. Enums:
+  Property Type.
+- Claim assignments. Give each claim to one or more adjusters and keep who
+  was responsible, in which role and from when. Entities: Claim Assignments,
+  Adjusters. Enums: Assignment Role.
+- Claim letters. Write letters from approved templates and keep what was
+  sent to whom and when. Entities: Claim Letters, Letter Templates, Contacts.
+  Enums: Letter Type.
+- Vendor assignments. Send work on a claim to outside adjusters, appraisers,
+  contractors and other vendors, and follow it. Entities: Vendor Assignments,
+  Vendors. Enums: Vendor Service.
+- Subrogation. Recover what was paid from the party at fault or its insurer.
+  Entities: Recoveries, Subrogation Cases, Claim Payments, Contacts. Enums:
+  Recovery Type.
+- Authority limits. Set how much each adjuster may reserve and pay without
+  approval. Entities: Authority Limits, Adjusters, Claim Payments, Reserves.
+  Enums: Cost Category, Line of Business.
 
 **Also available:**
 
-- Injuries. Entities: Injuries, Body Parts, Claim Parties. Enums: Injury
-  Type.
-- Lawsuits. Entities: Lawsuits, Contacts, Court Dates, Vendors.
-- Coverage decisions. Entities: Coverage Decisions, Policy Coverages. Enums:
-  Denial Reason.
-- Reserve and payment approvals. Entities: Approval Requests, Claim
-  Payments, Reserves.
-- Inspections. Entities: Inspections, Damaged Property, Vendors.
-- Settlement offers. Entities: Settlement Offers, Claim Parties.
-- Damage estimates. Entities: Damage Estimates, Damaged Property, Vendors.
-- State deadlines. Entities: Claim Deadlines, State Deadline Rules, States.
-  Enums: Line of Business.
+- Injuries. Record who was hurt, how, and which part of the body. Entities:
+  Injuries, Body Parts, Claim Parties. Enums: Injury Type.
+- Lawsuits. Follow each lawsuit on a claim with court, parties, counsel,
+  court dates and outcome. Entities: Lawsuits, Contacts, Court Dates, Vendors.
+- Coverage decisions. Record whether coverage is accepted, denied or under
+  reservation of rights, with the reasons. Entities: Coverage Decisions,
+  Policy Coverages. Enums: Denial Reason.
+- Reserve and payment approvals. Send reserves and payments to a supervisor
+  to approve or reject, and keep the decision. Entities: Approval Requests,
+  Claim Payments, Reserves.
+- Inspections. Schedule inspections of the damage and record the findings.
+  Entities: Inspections, Damaged Property, Vendors.
+- Settlement offers. Record each demand and offer with amount, date and
+  answer until an amount is agreed. Entities: Settlement Offers, Claim
+  Parties.
+- Damage estimates. Keep each repair or replacement estimate for the damage
+  and compare the versions. Entities: Damage Estimates, Damaged Property,
+  Vendors.
+- State deadlines. Set up the deadlines each state sets for handling claims
+  and follow the ones due on each claim. Entities: Claim Deadlines, State
+  Deadline Rules, States. Enums: Line of Business.
 
 **On request:**
 
@@ -323,15 +346,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
